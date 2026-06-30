@@ -1,0 +1,4 @@
+# 本地服务副本（由「数据报告生成器.html」复制而来，避免重复跟踪）
+index.html
+# csvreport.py 生成的报告产物（可由 sample_data.csv 重新生成）
+sample_data.html

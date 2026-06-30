@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数立方 · 首屏</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",
+    "Source Han Sans CN",sans-serif; color:#161a3a; -webkit-font-smoothing:antialiased; }
+  /* 背景：左上白光 + 右上青光 + 淡紫蓝底（照搬参考的柔和渐变） */
+  .hero {
+    position:relative; min-height:100vh; overflow:hidden;
+    background:
+      radial-gradient(55% 45% at 33% -8%, rgba(255,255,255,.95), rgba(255,255,255,0) 62%),
+      radial-gradient(45% 55% at 82% 8%, rgba(150,205,255,.40), rgba(150,205,255,0) 60%),
+      radial-gradient(60% 70% at 5% 70%, rgba(213,205,250,.55), rgba(213,205,250,0) 60%),
+      linear-gradient(120deg,#e8e4fb 0%, #e3ecfd 48%, #f4f8ff 100%);
+  }
+  .wrap { max-width:1320px; margin:0 auto; padding:0 56px;
+    display:grid; grid-template-columns:1fr 1fr; align-items:center;
+    min-height:84vh; gap:20px; }
+  /* 左侧文字 */
+  .left { padding-top:10px; }
+  .title { position:relative; font-weight:800; font-size:68px; line-height:1.22;
+    letter-spacing:1px; color:#181a36; display:inline-block; }
+  .title .u { position:absolute; left:2px; right:-10px; bottom:-14px; width:102%; height:26px; }
+  .desc { margin-top:46px; max-width:560px; font-size:16px; line-height:1.9; color:#5b5d73; }
+  .cta { margin-top:48px; display:inline-flex; align-items:center; justify-content:space-between;
+    gap:60px; min-width:300px; padding:20px 26px; background:#2236e0; color:#fff;
+    font-size:19px; font-weight:600; cursor:pointer; border:none; text-decoration:none;
+    transition:.18s; }
+  .cta:hover { background:#1a2cc4; }
+  .cta .arr { font-size:20px; }
+  /* 右侧几何图形 */
+  .right { display:flex; justify-content:center; }
+  .right svg { width:100%; max-width:600px; height:auto; }
+  /* 底部编号 */
+  .nums { max-width:1320px; margin:0 auto; padding:0 56px 40px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .num { position:relative; }
+  .num .n { font-size:84px; font-weight:800; color:#cfd3e6; opacity:.65; line-height:1;
+    font-family:Arial,Helvetica,sans-serif; }
+  .num .t { font-size:20px; color:#2a2c44; margin-top:-18px; padding-left:4px; }
+  @media (max-width:900px){
+    .wrap { grid-template-columns:1fr; padding:40px 28px; min-height:0; }
+    .title { font-size:46px; } .right { margin-top:30px; }
+    .nums { grid-template-columns:repeat(2,1fr); gap:24px 16px; padding:10px 28px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <!-- 左侧：标题 + 手绘下划线 + 描述 + 按钮（仅文字替换为「数立方」内容） -->
+    <div class="left">
+      <div class="title">看懂数据，用好数据<br>就上数立方<svg class="u" viewBox="0 0 520 26" fill="none" preserveAspectRatio="none">
+        <path d="M6 17 C120 6 300 4 460 11 C490 12.5 506 14 514 16" stroke="#181a36" stroke-width="5" stroke-linecap="round"/>
+        <path d="M14 21 C150 13 320 12 470 18" stroke="#181a36" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+      </svg></div>
+      <p class="desc">面向业务同学的零门槛数据分析工具，上传 CSV / Excel 即自动生成图表、统计与洞察结论；几秒拿到一份可直接分享的报告，全程在本地处理、数据不外传。</p>
+      <a class="cta" href="javascript:void(0)">马上体验<span class="arr">↗</span></a>
+    </div>
+
+    <!-- 右侧：包豪斯几何组合（颜色/形态照搬参考，非文字元素） -->
+    <div class="right">
+      <svg viewBox="0 0 640 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="ph"><circle cx="332" cy="138" r="96"/></clipPath>
+          <radialGradient id="phbg" cx="40%" cy="30%" r="80%">
+            <stop offset="0" stop-color="#3a3f63"/><stop offset="1" stop-color="#13162f"/>
+          </radialGradient>
+        </defs>
+
+        <!-- 1 绿色三角（左上方块对角分割） -->
+        <polygon points="40,18 156,18 40,134" fill="#18c07a"/>
+        <polygon points="156,18 156,134 40,134" stroke="#161a3a" stroke-width="3"/>
+        <!-- 2 绿色倒三角 -->
+        <polygon points="42,152 154,152 98,250" fill="#18c07a"/>
+
+        <!-- 3 圆形照片（占位：深色 + 代码纹理 + 人物剪影） -->
+        <g clip-path="url(#ph)">
+          <rect x="236" y="42" width="192" height="192" fill="url(#phbg)"/>
+          <g stroke="#6f7ba8" stroke-width="2" opacity=".5">
+            <line x1="250" y1="80" x2="330" y2="80"/><line x1="250" y1="96" x2="360" y2="96"/>
+            <line x1="250" y1="112" x2="312" y2="112"/><line x1="250" y1="128" x2="350" y2="128"/>
+          </g>
+          <circle cx="372" cy="150" r="34" fill="#0e1126"/>
+          <path d="M330 234 a44 44 0 0 1 88 0 Z" fill="#0e1126"/>
+        </g>
+        <circle cx="332" cy="138" r="96" stroke="#161a3a" stroke-width="2" opacity=".25"/>
+
+        <!-- 4 浅蓝半圆 -->
+        <path d="M470 64 A74 74 0 0 1 470 212 Z" fill="#29b6f6"/>
+        <!-- 5 深蓝半圆（D） -->
+        <path d="M548 64 A74 74 0 0 1 548 212 Z" fill="#2236e0"/>
+
+        <!-- 6 描边椭圆 + 十字（左中） -->
+        <ellipse cx="96" cy="350" rx="50" ry="72" stroke="#161a3a" stroke-width="3"/>
+        <line x1="96" y1="278" x2="96" y2="422" stroke="#161a3a" stroke-width="3"/>
+        <line x1="46" y1="350" x2="146" y2="350" stroke="#161a3a" stroke-width="3"/>
+
+        <!-- 7 宝蓝色 U 形厚弧（中） -->
+        <path d="M242 352 A90 90 0 0 0 422 352 L374 352 A42 42 0 0 1 290 352 Z" fill="#2236e0"/>
+
+        <!-- 8 描边圆 + 十字准星 + 实心扇形（右中） -->
+        <circle cx="540" cy="350" r="60" stroke="#161a3a" stroke-width="3"/>
+        <line x1="540" y1="290" x2="540" y2="410" stroke="#161a3a" stroke-width="3"/>
+        <line x1="480" y1="350" x2="600" y2="350" stroke="#161a3a" stroke-width="3"/>
+        <path d="M540 350 L540 290 A60 60 0 0 1 600 350 Z" fill="#161a3a"/>
+
+        <!-- 9 描边胶囊 + 网格（左下） -->
+        <rect x="44" y="452" width="110" height="128" rx="55" stroke="#161a3a" stroke-width="3"/>
+        <line x1="44" y1="516" x2="154" y2="516" stroke="#161a3a" stroke-width="3"/>
+        <line x1="99" y1="452" x2="99" y2="580" stroke="#161a3a" stroke-width="3"/>
+
+        <!-- 10 深色胶囊开关（中下） -->
+        <rect x="250" y="470" width="180" height="96" rx="48" fill="#161a3a"/>
+        <circle cx="298" cy="518" r="30" fill="#fff"/>
+        <circle cx="298" cy="518" r="9" fill="#161a3a"/>
+
+        <!-- 11 深色圆 + 白色 C 环（右下） -->
+        <circle cx="520" cy="500" r="44" fill="#161a3a"/>
+        <path d="M520 470 A30 30 0 1 1 494 514" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+
+        <!-- 12 绿色 3/4 弧（右下角） -->
+        <path d="M600 600 A52 52 0 1 0 562 524" stroke="#18c07a" stroke-width="22" stroke-linecap="butt"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 底部编号（仅文字替换为「数立方」的能力项） -->
+  <div class="nums">
+    <div class="num"><div class="n">01</div><div class="t">自动图表</div></div>
+    <div class="num"><div class="n">02</div><div class="t">智能洞察</div></div>
+    <div class="num"><div class="n">03</div><div class="t">维度对比</div></div>
+    <div class="num"><div class="n">04</div><div class="t">一键导出</div></div>
+  </div>
+</div>
+</body>
+</html>
